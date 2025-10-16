@@ -11,9 +11,9 @@
 
 ;MsgBox % RTrim(vr, ")")
 
-::(c)::©
-::(r)::®
-::(tm)::™
+::(c)::Â©
+::(r)::Â®
+::(tm)::â„¢
 ::scs::screencast
 ::sco::screenshot
 ::btw::By the way,
@@ -146,8 +146,10 @@ if (InStr(clipboard, "http") > 0) {
   RegExMatch(clipboard, "(http[s]?://|www\.)[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(/\S*)$", url)
   Run % RTrim(url, ")")
 }
-else if (InStr(clipboard, ":") = 2) {
-  Run %clipboard%
+else if (InStr(clipboard, ":") = 2 || InStr(clipboard, "%") = 1) {
+  Transform, expandedPath, Deref, %clipboard% ; expand environment variables ("%ProgramFiles%\Microsoft Visual Studio")
+  ;MsgBox, %expandedPath%
+  Run %expandedPath%
 }
 else {
   Run https://supportcenter.devexpress.com/internal/ticket/details/%clipboard%
