@@ -16,6 +16,7 @@
 ::(tm)::™
 ::scs::screencast
 ::sco::screenshot
+::domname::corp\alexander.kovalenko
 ::btw::By the way,
 ::hh::I hope you find this information helpful.
 ::atce::Attached is a standalone sample project that illustrates the described solution in action.
@@ -30,9 +31,9 @@
 ::rep2::Thank you for informing us of this behavior. I reproduced it on our side and forwarded this ticket to our R&D team for further research. We will contact you once we have information to share. We appreciate your time and cooperation.
 ::reps::Thank you for informing us of this behavior. I reproduced it on our side and registered a separate bug report: . Our R&D team will continue the research. We will contact you once we have information to share. We greatly appreciate your time and cooperation.
 ::repsteps::Steps to reproduce the issue:`n`n1\) `n`n**Current Result:** `n**Expected Result:** {left 45}
-::gfs::If this information does not help, please modify my sample project in the attached archive to illustrate the issue so that we can reproduce and debug it locally.
-::gfs2::If this information does not help, please share a working sample project (with a portable database or runtime-generated data, if required) so that we can reproduce and debug the issue locally: [Create a Reproducible Sample Project](https://docs.devexpress.com/GeneralInformation/405286/support-services/create-reproducible-sample). This way, we will be in a better position to find a suitable solution for your.
-::notrep::I created a small sample based on your usage scenario, but I didn't manage to reproduce the issue (see the attached screencast). Thus, I can't give you specific recommendations. Could you please try to reproduce this behavior in my sample? It will be helpful if you modify it to illustrate the issue. We will be in a better position to find a solution once we reproduce the issue locally.
+::gfs::If this information does not help, please modify my sample project in the attached archive to illustrate the issue so that we can reproduce and debug it locally. For guidance on creating/updating a sample project, please refer to [Create a Reproducible Sample Project](https://docs.devexpress.com/GeneralInformation/405286/support-services/create-reproducible-sample).
+::gfs2::If this information does not help, please share a working sample project (with runtime-generated data to avoid database dependencies) so that we can reproduce and debug the issue locally. This way, we will be in a better position to find a suitable solution for your. For guidance on creating/updating a sample project, please refer to [Create a Reproducible Sample Project](https://docs.devexpress.com/GeneralInformation/405286/support-services/create-reproducible-sample). You can also refer to our CTO's blog post for details on why we request simple runnable projects: [A request for simple example programs](https://community.devexpress.com/blogs/ctodx/archive/2009/01/08/a-request-for-simple-example-programs.aspx).
+::notrep::I created a small sample based on your usage scenario, but I didn't manage to reproduce the issue (see the attached screencast). Thus, it is currently challenging to share specific recommendations without additional information. Could you please try to reproduce this behavior in my sample? It will be helpful if you modify it to illustrate the issue. We will be in a better position to find a solution once we reproduce the issue locally.
 ::mof::I have modified our original answer. Please refer to it.
 ::mofc::Thank you for the clarification. I have updated our original answer. Please refer to it.
 ::lic::License info requested
@@ -48,6 +49,7 @@
 ::csi::We have received your feedback regarding our support service and we regret that you were dissatisfied with it. 
 
 ::roadmap::[Roadmap](https://community.devexpress.com/blogs/reporting/archive/2025/02/05/devexpress-reports-amp-bi-dashboard-june-2025-roadmap-v25-1.aspx)
+
 
 ::searcheng::I'd also like to note that you can use our [DevExpress Search Engine](https://search.devexpress.com/) and [Documentation](https://docs.devexpress.com/) to search through all available Knowledge Base materials. This way, you can find answers to your questions much faster and save some development time.
 
@@ -70,7 +72,7 @@ Do we need to escalate to management ? - No
 )
 
 ::findport::netstat -ano | findStr ""
-::copyinst::robocopy \\builds\2024-10-15\Installations . /mt:8
+::copyinst::robocopy \\fs\labels\dxperience252 . DevExpressNETComponentsSetup-25.2.4.exe /mt:8
 
 ::nt::**Note:**
 ::sa::**See Also:**`n 
@@ -146,7 +148,7 @@ if (InStr(clipboard, "http") > 0) {
   RegExMatch(clipboard, "(http[s]?://|www\.)[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(/\S*)$", url)
   Run % RTrim(url, ")")
 }
-else if (InStr(clipboard, ":") = 2 || InStr(clipboard, "%") = 1) {
+else if (InStr(clipboard, ":") = 2 || InStr(clipboard, "%") = 1 || InStr(clipboard, "\\") = 1) {
   Transform, expandedPath, Deref, %clipboard% ; expand environment variables ("%ProgramFiles%\Microsoft Visual Studio")
   ;MsgBox, %expandedPath%
   Run %expandedPath%
@@ -160,11 +162,16 @@ Send ^c
 Sleep 100
 Run https://supportcenter.devexpress.devx/ticket/list?searchString="%clipboard%"&sorting=Modified
 return
-#t::Run http://translate.google.com/#auto/ru/%clipboard%
-
+#t::
+Send ^c
+Sleep 100
+Run http://translate.google.com/#auto/ru/%clipboard%
+return
 #a::
+Send ^c
+Sleep 100
 procName := "ChatGPTClient.exe" 
-exePath := "D:\D\MyWork\Research\!SupportPresentation\chat-gpt-client\bin\Debug\" + procName
+exePath := "C:\D\MyWork\Research\!SupportPresentation\chat-gpt-client\bin\Debug\" + procName
 winTitle := "ChatGPT Client"
 Process, Exist, %procName%
 if (ErrorLevel = 0) {
@@ -173,6 +180,7 @@ if (ErrorLevel = 0) {
   IfWinExist, %winTitle% 
   {
     WinShow
+    Sleep 300
     WinRestore
     WinActivate
     WinWaitActive
